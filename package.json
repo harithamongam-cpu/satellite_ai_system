@@ -1,0 +1,6 @@
+{
+  "name": "satellite-ai-system",
+  "version": "1.0.0",
+  "description": "AI Satellite Collision Avoidance System — static web app",
+  "private": true
+}

@@ -1,0 +1,12 @@
+.vercel
+__pycache__/
+*.pyc
+venv/
+.env
+.venv/
+.vscode/
+
+# Ignore large frontend build files if any
+node_modules/
+build/
+ACM-main/ACM-main/frontend/build/

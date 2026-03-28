@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Satellite Collision Avoidance System</title>
+  <meta name="description" content="AI-powered satellite collision avoidance system with 3D trajectory visualization, collision risk prediction, and maneuver planning.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="stars-bg"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1>🚀 AI Satellite Collision Avoidance</h1>
+      <p class="subtitle">Real-time trajectory analysis · Collision risk prediction · Maneuver planning</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-objects">2</div>
+        <div class="stat-label">Tracked Objects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-pairs">1</div>
+        <div class="stat-label">Analyzed Pairs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-alerts">0</div>
+        <div class="stat-label">Active Alerts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-risk">—</div>
+        <div class="stat-label">Max Risk</div>
+      </div>
+    </div>
+
+    <!-- Satellite Configuration -->
+    <div class="glass-card" id="config-card">
+      <div class="card-title">
+        <span class="icon">🛰️</span>
+        Satellite Configuration
+      </div>
+
+      <div class="config-section">
+        <div class="slider-group">
+          <label for="num-objects">Number of Objects</label>
+          <input type="range" id="num-objects" min="2" max="6" value="2">
+          <span class="slider-value" id="num-objects-val">2</span>
+        </div>
+      </div>
+
+      <div class="satellites-grid" id="satellites-grid">
+        <!-- Satellite cards injected here -->
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" id="analyze-btn" onclick="runAnalysis()">
+          ⚡ Run Analysis
+        </button>
+        <button class="btn btn-secondary" id="reset-btn" onclick="resetDefaults()">
+          ↺ Reset Defaults
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div class="glass-card results-section" id="results-section" style="display:none;">
+      <div class="card-title">
+        <span class="icon">📊</span>
+        Collision Analysis Results
+      </div>
+      <div class="results-table-wrap">
+        <table class="results-table" id="results-table">
+          <thead>
+            <tr>
+              <th>Object A</th>
+              <th>Object B</th>
+              <th>Min Distance</th>
+              <th>Time to Closest</th>
+              <th>Rel. Velocity</th>
+              <th>Collision Prob.</th>
+              <th>Risk Level</th>
+              <th>Action</th>
+              <th>Fuel (kg)</th>
+            </tr>
+          </thead>
+          <tbody id="results-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Swarm Alerts -->
+    <div class="glass-card alerts-section" id="alerts-section" style="display:none;">
+      <div class="card-title">
+        <span class="icon">🚨</span>
+        Proximity Alerts
+      </div>
+      <div id="alerts-list"></div>
+    </div>
+
+    <!-- 3D Plot -->
+    <div class="glass-card plot-container" id="plot-section" style="display:none;">
+      <div class="card-title">
+        <span class="icon">🌌</span>
+        3D Trajectory Visualization
+      </div>
+      <div class="plot-wrapper">
+        <div id="trajectory-plot" style="width:100%;height:550px;"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      AI Satellite Collision Avoidance System · Powered by advanced trajectory analysis
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
